@@ -16,14 +16,15 @@ The screenshots show the bundled demo running in the browser test harness.
 
 Target platform: macOS with DSH `0.3.0-rc.4` and a Node.js host at `22.19.0` or later. The plugin has no runtime npm dependencies. Your project commands and interpreters must be available on the host.
 
-1. Download `tulancn-dsh-vscode-workspace-1.2.0.tgz` from [Releases](https://github.com/TulanCN/dsh-vscode-workspace/releases/latest). Keep the file in a stable location.
-2. Install the local bundle in DSH's plugin manager or give DSH the following request with the actual path.
+Install [@tulan/dsh-vscode-workspace](https://www.npmjs.com/package/@tulan/dsh-vscode-workspace) through the DSH plugin manager or send the following request in DSH.
 
-   ```text
-   Use plugin_manager to install and enable file:/absolute/path/tulancn-dsh-vscode-workspace-1.2.0.tgz
-   ```
+```text
+Use plugin_manager to install and enable @tulan/dsh-vscode-workspace@1.2.1
+```
 
-3. Check that the package is `@tulancn/dsh-vscode-workspace`. If DS Bot asks for approval, review the permissions in its plugin settings. Open **DSH VS Code Workspace** from the conversation header or the right sidebar's new-tab page.
+For offline installation, download `tulan-dsh-vscode-workspace-1.2.1.tgz` from [Releases](https://github.com/TulanCN/dsh-vscode-workspace/releases/latest). Use `file:/absolute/path/tulan-dsh-vscode-workspace-1.2.1.tgz` with the actual path.
+
+If you installed `@tulancn/dsh-vscode-workspace` v1.2.0, stop managed services and disable the old bundle first to avoid duplicate entry points. If DS Bot asks for approval, review the permissions in its plugin settings. Open **DSH VS Code Workspace** from the conversation header or the right sidebar's new-tab page.
 
 Select a nearby `.code-workspace` or paste its absolute path. Opening it loads configuration. **Review commands and prerequisites before starting them.** They run as your local OS user.
 

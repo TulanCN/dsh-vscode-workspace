@@ -16,14 +16,15 @@
 
 面向 macOS 上的 DSH `0.3.0-rc.4`，宿主 Node.js 需为 `22.19.0` 或更高版本。插件没有运行时 npm 依赖。项目自身的 Node.js、Python 或其他命令需在宿主上可用。
 
-1. 从 [GitHub Releases](https://github.com/TulanCN/dsh-vscode-workspace/releases/latest) 下载 `tulancn-dsh-vscode-workspace-1.2.0.tgz`，保存在固定位置。
-2. 在 DSH 插件管理器中用本地包地址安装并启用，或在 DSH 对话中发送下面的安装请求。把路径替换为实际绝对路径。
+在 DSH 插件管理器中安装 [@tulan/dsh-vscode-workspace](https://www.npmjs.com/package/@tulan/dsh-vscode-workspace)，或在 DSH 对话中发送以下请求。
 
-   ```text
-   请用 plugin_manager 安装并启用 file:/absolute/path/tulancn-dsh-vscode-workspace-1.2.0.tgz
-   ```
+```text
+请用 plugin_manager 安装并启用 @tulan/dsh-vscode-workspace@1.2.1
+```
 
-3. 核对包名 `@tulancn/dsh-vscode-workspace`。如果 DS Bot 要求复核，请在插件设置中查看权限并批准。点击会话标题栏的文件夹播放图标，或从右侧栏新标签页打开「项目工作台」。
+也可以从 [GitHub Releases](https://github.com/TulanCN/dsh-vscode-workspace/releases/latest) 下载 `tulan-dsh-vscode-workspace-1.2.1.tgz`，使用 `file:/absolute/path/tulan-dsh-vscode-workspace-1.2.1.tgz` 安装。请把路径换成实际绝对路径。
+
+如果已安装 v1.2.0 的 `@tulancn/dsh-vscode-workspace`，请先停止受管服务并禁用旧包，避免出现两个入口。DS Bot 可能要求在插件设置中复核权限。点击会话标题栏的文件夹播放图标，或从右侧栏新标签页打开「项目工作台」。
 
 首次使用可选择附近的工作区，或粘贴 `.code-workspace` 的绝对路径。打开工作区只加载配置。**请先检查启动命令和前置任务**，运行时它们会获得你当前系统用户的权限。
 

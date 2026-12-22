@@ -7,7 +7,7 @@ const screenshots = process.argv.includes('--screenshots')
 async function main() {
   const { createDesk } = await import(path.resolve('index.js'))
   const base = await fs.mkdtemp(
-    path.join(await fs.realpath(require('os').tmpdir()), 'tulancn-vscode-workspace-'),
+    path.join(await fs.realpath(require('os').tmpdir()), 'tulan-vscode-workspace-'),
   )
   const desk = createDesk({ list: () => [{ path: base }] })
   const browser = await chromium.launch({ channel: 'chrome' })
@@ -74,7 +74,7 @@ async function main() {
         })
       await page.evaluate((dock) => {
         const slots = {},
-          kind = 'tulancn-vscode-workspace',
+          kind = 'tulan-vscode-workspace',
           tabs = new Map(),
           types = {},
           h = React.createElement,
@@ -215,7 +215,7 @@ async function main() {
       assert.equal(await page.evaluate(() => window.ref), '@' + base + '/web/index.ts ')
       await click('index.ts')
       const snapshot = () => page.evaluate(() => window.snapshot())
-      const deskId = 'tulancn-vscode-workspace'
+      const deskId = 'tulan-vscode-workspace'
       const prefix = 'dsh-resource://file/session/test/' + base
       assert.equal((await snapshot()).current, deskId)
       assert((await tree.evaluate((el) => el.scrollTop)) > 0)
@@ -271,7 +271,7 @@ async function main() {
     await desk.dispose()
     await browser.close()
     if (
-      path.basename(base).startsWith('tulancn-vscode-workspace-') &&
+      path.basename(base).startsWith('tulan-vscode-workspace-') &&
       path.dirname(base) === (await fs.realpath(require('os').tmpdir()))
     )
       await fs.rm(base, { recursive: true, force: true })

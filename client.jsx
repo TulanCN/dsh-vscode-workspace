@@ -1,10 +1,10 @@
 window.__ModuleLoader__.load({
-  id: '@tulancn/dsh-vscode-workspace',
+  id: '@tulan/dsh-vscode-workspace',
   factory(require) {
     const React = require('react')
     const { useState, useEffect, useRef, useSyncExternalStore } = React
-    const kind = 'tulancn-vscode-workspace',
-      tabId = '@tulancn/dsh-vscode-workspace',
+    const kind = 'tulan-vscode-workspace',
+      tabId = '@tulan/dsh-vscode-workspace',
       bottom = kind + '-output'
     const css = /*STYLE*/ null
     const icons = {
@@ -314,8 +314,8 @@ window.__ModuleLoader__.load({
         sidebar = ctx.sidebarRight
         api = async (op, payload) => {
           const result = await ctx.connection.rpc.call(
-            '/tulancn-vscode-workspace',
-            'tulancn-vscode-workspace/' + op,
+            '/tulan-vscode-workspace',
+            'tulan-vscode-workspace/' + op,
             payload,
           )
           if (!result.ok) throw Error(result.error.message)

@@ -8,7 +8,7 @@ import { describe, fileAction } from './files.js'
 import { DeskRunner } from './runner.js'
 
 export const inject = ['connection', 'workspaceRegistry']
-const prefix = 'tulancn-vscode-workspace/'
+const prefix = 'tulan-vscode-workspace/'
 const controls = ['start', 'restart', 'stop', 'stopAll', 'input']
 const active = (row) => ['preparing', 'running', 'stopping'].includes(row.status)
 
@@ -108,6 +108,6 @@ export function createDesk(registry, runner = new DeskRunner()) {
 
 export function apply(ctx) {
   const desk = createDesk(ctx.workspaceRegistry)
-  ctx.effect(() => () => desk.dispose(), 'tulancn-vscode-workspace: release process groups')
-  ctx.connection.rpc.handle('/tulancn-vscode-workspace', desk.rpc)
+  ctx.effect(() => () => desk.dispose(), 'tulan-vscode-workspace: release process groups')
+  ctx.connection.rpc.handle('/tulan-vscode-workspace', desk.rpc)
 }

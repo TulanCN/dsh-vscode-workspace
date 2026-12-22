@@ -18,7 +18,7 @@ test('only an authenticated owner can open a workspace and use a current file ha
   await writeFile(path.join(root, 'one'), 'hello')
   await writeFile(file, JSON.stringify({ folders: [{ path: 'project' }] }))
   const rpc = (op, data, kind = 'owner') =>
-    desk.rpc('tulancn-vscode-workspace/' + op, data, null, { principal: { kind } })
+    desk.rpc('tulan-vscode-workspace/' + op, data, null, { principal: { kind } })
   assert.equal((await rpc('open', { file }, 'remote')).ok, false)
   assert.equal((await rpc('discover', {})).value.paths[0], file)
   const ws = (await rpc('open', { file })).value
