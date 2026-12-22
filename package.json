@@ -1,0 +1,82 @@
+{
+  "name": "@tulancn/dsh-vscode-workspace",
+  "version": "1.2.0",
+  "private": true,
+  "author": "TulanCN",
+  "homepage": "https://github.com/TulanCN/dsh-vscode-workspace#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TulanCN/dsh-vscode-workspace.git"
+  },
+  "bugs": "https://github.com/TulanCN/dsh-vscode-workspace/issues",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "vscode",
+    "multi-root",
+    "task-runner"
+  ],
+  "description": "DSH VS Code Workspace — browse multi-root workspaces, open native file previews and run saved launch configurations.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "dsh": "^0.3.0-rc.4",
+    "node": ">=22.19.0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "core.js",
+    "files.js",
+    "runner.js",
+    "client.js",
+    "icon.svg",
+    "cordis.patch.yml",
+    "locale",
+    "LICENSE.runner",
+    "LICENSE",
+    "README.en.md",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node build.cjs",
+    "test:ui": "npm run build && node test/sidebar.cjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.56.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "dsh": {
+    "capabilities": [
+      "fs:read",
+      "shell",
+      "subprocess",
+      "client:ui",
+      "remote:expose"
+    ],
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

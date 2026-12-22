@@ -1,0 +1,459 @@
+.wd-root .wd-runs,
+.wd-root .wd-console {
+  --run-negative: light-dark(#bd3f43, #ff9494);
+  --run-tint: color-mix(in srgb, var(--accent) 11%, transparent);
+  --run-muted: var(--sub, light-dark(#667186, #a8b1c4));
+  --run-positive: var(--green, light-dark(#10825e, #68dbb3));
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 0;
+  container-type: inline-size;
+  background: var(--surface, transparent);
+}
+.wd-root .wd-run-tools,
+.wd-root .wd-run-search,
+.wd-root .wd-run-entry,
+.wd-root .wd-run-actions,
+.wd-root .wd-log-toolbar,
+.wd-root .wd-log-picker,
+.wd-root .wd-log-status,
+.wd-root .wd-log-input {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.wd-root .wd-run-tools {
+  gap: 8px;
+  padding: 10px 14px 6px;
+  flex: none;
+}
+.wd-root .wd-run-search {
+  flex: 1;
+  gap: 7px;
+  height: 32px;
+  border-radius: 7px;
+  background: var(--soft);
+  color: var(--run-muted);
+  padding: 0 10px;
+}
+.wd-root .wd-run-search:focus-within,
+.wd-root .wd-log-input:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.wd-root .wd-run-search input,
+.wd-root .wd-log-input input {
+  border: 0;
+  outline: 0;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border-radius: 0;
+  font-size: 12.5px;
+  background: none;
+  color: inherit;
+}
+.wd-root .wd-run-search input:focus,
+.wd-root .wd-log-input input:focus {
+  color: var(--accent);
+}
+.wd-root .wd-run-search input::placeholder,
+.wd-root .wd-log-input input::placeholder {
+  color: var(--run-muted);
+  opacity: 1;
+}
+.wd-root button.wd-run-stop-all {
+  height: 32px;
+  border-radius: 7px;
+  padding: 0 9px;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  color: var(--run-muted);
+}
+.wd-root .wd-run-tools .wd-run-stop-all:hover:not(:disabled),
+.wd-root .wd-console .wd-run-stop:hover:not(:disabled),
+.wd-root .wd-run-actions .wd-run-stop:hover:not(:disabled) {
+  color: var(--run-negative);
+  background: color-mix(in srgb, var(--run-negative) 10%, transparent);
+}
+.wd-root .wd-runs .wd-run-filter {
+  align-self: flex-start;
+  margin: 2px 14px;
+  background: var(--run-tint);
+  color: var(--accent);
+  max-width: calc(100% - 28px);
+  font-size: 12px;
+  padding: 2px 8px;
+}
+.wd-root .wd-run-list {
+  min-height: 0;
+  overflow: auto;
+  flex: 1;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--run-muted) 32%, transparent) transparent;
+  padding-bottom: 8px;
+}
+.wd-root .wd-run-list p {
+  margin: 7px 16px 12px;
+  color: var(--run-muted);
+  overflow-wrap: anywhere;
+}
+.wd-root .wd-run-list section + section {
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+  margin-top: 6px;
+}
+.wd-root button.wd-run-section {
+  width: 100%;
+  padding: 0 16px;
+  min-height: 36px;
+  gap: 7px;
+  justify-content: flex-start;
+  color: var(--run-muted);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 0;
+}
+.wd-root .wd-run-section span {
+  font:
+    11px/18px ui-monospace,
+    Menlo,
+    monospace;
+  padding-inline: 5px;
+  border-radius: 5px;
+  background: var(--soft);
+}
+.wd-root .wd-run-entry {
+  position: relative;
+  margin: 0 8px;
+  padding: 0 2px 0 8px;
+  min-height: 35px;
+  gap: 4px;
+  border-radius: 7px;
+}
+.wd-root .wd-run-entry:hover {
+  background: var(--soft);
+}
+.wd-root .wd-run-entry.wd-current {
+  background: var(--run-tint);
+  color: var(--accent);
+}
+.wd-root .wd-run-entry.wd-current::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  width: 3px;
+  height: 17px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+.wd-root .wd-run-entry.wd-group {
+  padding-inline-start: 3px;
+  min-height: 36px;
+  gap: 1px;
+}
+.wd-root .wd-run-entry .wd-run-label {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: start;
+  min-width: 0;
+  gap: 9px;
+  padding: 5px 2px;
+  font-size: 13px;
+}
+.wd-root .wd-run-entry .wd-run-label:disabled {
+  opacity: 1;
+}
+.wd-root .wd-run-entry .wd-run-label:hover:not(:disabled) {
+  background: none;
+}
+.wd-root .wd-run-entry .wd-run-copy {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+.wd-root .wd-run-title,
+.wd-root .wd-run-filter span {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.wd-root .wd-run-prefix,
+.wd-root .wd-run-reason,
+.wd-root .wd-run-state,
+.wd-root .wd-log-muted {
+  color: var(--run-muted);
+}
+.wd-root .wd-run-reason {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 11.5px;
+  margin-top: 2px;
+}
+.wd-root .wd-group .wd-run-title {
+  font-weight: 500;
+}
+.wd-root .wd-current .wd-run-title {
+  font-weight: 600;
+}
+.wd-root .wd-current .wd-run-prefix,
+.wd-root .wd-current .wd-run-actions button {
+  color: inherit;
+}
+.wd-root .wd-run-state {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.wd-root .wd-run-count {
+  font:
+    12px/1.4 ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--run-muted);
+  padding: 2px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.wd-root .wd-group.wd-live .wd-run-count {
+  color: var(--run-positive);
+  background: color-mix(in srgb, var(--run-positive) 11%, transparent);
+}
+.wd-root .wd-run-indicator {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  flex: none;
+  color: var(--run-positive);
+}
+.wd-root .wd-indicator {
+  display: inline-block;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--run-muted) 70%, transparent);
+}
+.wd-root .wd-indicator[data-status='running'] {
+  border: none;
+  background: var(--run-positive);
+}
+.wd-root .wd-indicator:is([data-status='preparing'], [data-status='stopping']) {
+  border: none;
+  background: var(--accent);
+}
+.wd-root .wd-indicator[data-status='failed'] {
+  border: none;
+  background: var(--run-negative);
+}
+.wd-root .wd-run-state[data-status='failed'],
+.wd-root .wd-log-status[data-status='failed'] {
+  color: var(--run-negative);
+}
+.wd-root .wd-run-actions {
+  flex: none;
+  gap: 1px;
+}
+.wd-root .wd-run-actions button,
+.wd-root .wd-run-entry .wd-group-filter,
+.wd-root .wd-console .wd-log-toolbar button,
+.wd-root .wd-log-input button {
+  width: 27px;
+  height: 27px;
+  min-height: 27px;
+  padding: 0;
+  flex: none;
+  color: var(--run-muted);
+}
+.wd-root .wd-run-actions .wd-run-start,
+.wd-root .wd-log-status[data-status='running'] {
+  color: var(--run-positive);
+}
+.wd-root .wd-run-entry.wd-live .wd-group-filter,
+.wd-root .wd-group-filter[aria-pressed='true'],
+.wd-root .wd-log-input button {
+  color: var(--accent);
+}
+.wd-root .wd-run-actions .wd-run-restart svg {
+  width: 14px;
+  height: 14px;
+}
+/* Keep the buttons in keyboard order and reserve the same target positions on hover. */
+@media (hover: hover) and (pointer: fine) {
+  .wd-root .wd-run-entry.wd-live:not(.wd-group, .wd-current, :hover, :focus-within) .wd-run-actions {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (hover: none) {
+  .wd-root .wd-run-actions button,
+  .wd-root .wd-run-entry .wd-group-filter,
+  .wd-root .wd-console .wd-log-toolbar button {
+    width: 32px;
+    height: 34px;
+  }
+  .wd-root .wd-run-entry {
+    min-height: 39px;
+  }
+}
+.wd-root .wd-console.wd-inline {
+  flex: 0 1 34%;
+  min-height: 112px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.wd-root .wd-console.wd-inline.wd-maximized {
+  flex: 1 1 0;
+}
+.wd-root:has(> .wd-maximized) > .wd-runs,
+.wd-root :has(> .wd-maximized) > .wd-runs {
+  display: none;
+}
+.wd-root .wd-log-toolbar {
+  height: 40px;
+  flex: none;
+  padding: 0 10px 0 13px;
+  gap: 4px;
+}
+.wd-root .wd-log-toolbar > svg {
+  color: var(--accent);
+}
+.wd-root .wd-log-picker,
+.wd-root .wd-log-empty {
+  flex: 1;
+  min-width: 0;
+  margin-right: 4px;
+}
+.wd-root .wd-log-picker select {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  height: 29px;
+  padding: 0 18px 0 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wd-root .wd-log-picker select:hover {
+  background: var(--soft);
+}
+.wd-root .wd-log-picker svg {
+  pointer-events: none;
+  color: var(--run-muted);
+  margin-left: -17px;
+  margin-right: 4px;
+}
+.wd-root .wd-log-picker option {
+  background: var(--surface, Canvas);
+  color: CanvasText;
+}
+.wd-root .wd-log-status {
+  white-space: nowrap;
+  color: var(--run-muted);
+  font-size: 12px;
+  gap: 6px;
+  flex: none;
+  padding-right: 4px;
+}
+.wd-root .wd-log-status .wd-indicator {
+  width: 6px;
+  height: 6px;
+}
+.wd-root .wd-console pre.wd-log-body {
+  min-height: 0;
+  flex: 1;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 0;
+  border-block: 1px solid var(--line);
+  background: color-mix(in srgb, var(--soft) 60%, transparent);
+  color: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  font:
+    12px/1.78 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  user-select: text;
+  tab-size: 2;
+}
+.wd-root .wd-log-body .wd-log-fold {
+  font-size: 12px;
+  padding: 0;
+  min-height: 23px;
+  gap: 4px;
+  color: var(--run-muted);
+}
+.wd-root .wd-log-body .wd-log-fold:hover:not(:disabled) {
+  color: var(--accent);
+  background: none;
+}
+.wd-root .wd-console form.wd-log-input {
+  height: 37px;
+  border-radius: 0;
+  flex: none;
+  gap: 7px;
+  padding: 0 11px;
+  color: var(--run-muted);
+}
+@container (max-width:375px) {
+  .wd-root .wd-run-tools {
+    padding: 8px 9px 5px;
+    gap: 6px;
+  }
+  .wd-root .wd-run-entry {
+    margin-inline: 4px;
+    gap: 2px;
+    padding-inline-start: 5px;
+  }
+  .wd-root .wd-run-entry .wd-run-label {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .wd-root .wd-run-entry.wd-group {
+    padding-inline-start: 0;
+  }
+  .wd-root .wd-run-search {
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  .wd-root button.wd-run-section {
+    padding-inline: 10px;
+  }
+  .wd-root .wd-log-toolbar {
+    gap: 1px;
+    padding-inline: 7px;
+  }
+  .wd-root .wd-log-status[data-status='running'] span {
+    display: none;
+  }
+  .wd-root .wd-log-status {
+    font-size: 11px;
+    gap: 3px;
+    padding-right: 1px;
+  }
+  .wd-root .wd-console pre.wd-log-body {
+    font-size: 11.5px;
+    padding: 8px 11px;
+  }
+  .wd-root .wd-log-picker select {
+    font-size: 12px;
+  }
+}

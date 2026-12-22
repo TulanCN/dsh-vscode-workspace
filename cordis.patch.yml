@@ -1,0 +1,3 @@
+- insert:
+    - id: tulancn-vscode-workspace
+      name: '@tulancn/dsh-vscode-workspace'

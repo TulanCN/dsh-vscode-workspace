@@ -1,0 +1,38 @@
+{
+  "folders": [
+    { "name": "web", "path": "web" },
+    { "name": "api", "path": "api" }
+  ],
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Web preview",
+        "type": "node",
+        "request": "launch",
+        "cwd": "${workspaceFolder:web}",
+        "program": "${workspaceFolder:web}/preview.mjs",
+        "preLaunchTask": "Check Node"
+      },
+      {
+        "name": "API console",
+        "type": "node",
+        "request": "launch",
+        "cwd": "${workspaceFolder:api}",
+        "program": "${workspaceFolder:api}/console.mjs",
+        "preLaunchTask": "Check Node"
+      }
+    ],
+    "compounds": [
+      {
+        "name": "Full stack",
+        "configurations": ["Web preview", "API console"],
+        "stopAll": true
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [{ "label": "Check Node", "type": "process", "command": "node", "args": ["--version"] }]
+  }
+}
